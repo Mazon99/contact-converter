@@ -23,6 +23,7 @@ a = Analysis(
         "contact_converter.vcf_exporter",
         "contact_converter.folder_picker",
         "contact_converter.paths",
+        "contact_converter.startup",
         "contact_converter.models",
     ],
     hookspath=[],
@@ -74,8 +75,8 @@ app = BUNDLE(
     info_plist={
         "CFBundleDisplayName": "Contact Converter",
         "CFBundleName": "Contact Converter",
-        "CFBundleVersion": "0.4.0",
-        "CFBundleShortVersionString": "0.4.0",
+        "CFBundleVersion": "0.5.1",
+        "CFBundleShortVersionString": "0.5.1",
         "NSHighResolutionCapable": True,
     },
 )

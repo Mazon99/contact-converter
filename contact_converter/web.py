@@ -8,8 +8,7 @@ import mimetypes
 import threading
 import uuid
 import webbrowser
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from socketserver import ThreadingMixIn
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -17,6 +16,7 @@ from urllib.parse import urlparse
 from contact_converter.converter import convert_paths, scan_contact_files
 from contact_converter.folder_picker import open_in_file_manager, pick_contact_files, pick_folder
 from contact_converter.paths import staging_dir, static_dir
+from contact_converter.startup import create_server
 
 STATIC_DIR = static_dir()
 DEFAULT_PORT = 8765
@@ -75,12 +75,6 @@ def _resolve_contact_paths(paths: list[str]) -> list[Path]:
         if path.suffix.lower() == ".contact" and path.is_file():
             resolved.append(path)
     return resolved
-
-
-class ThreadedHTTPServer(ThreadingMixIn, HTTPServer):
-    """Handle each browser request in its own thread so folder dialogs don't freeze the page."""
-
-    daemon_threads = True
 
 
 class ContactConverterHandler(BaseHTTPRequestHandler):
@@ -255,10 +249,12 @@ def run_web(*, port: int = DEFAULT_PORT, open_browser: bool = True) -> None:
 
     The browser is only the control panel — files are read and written on your disk.
     """
+    server, port = create_server(ContactConverterHandler, start_port=port)
     url = f"http://127.0.0.1:{port}"
-    server = ThreadedHTTPServer(("127.0.0.1", port), ContactConverterHandler)
 
     print(f"Contact Converter running at {url}")
+    if port != DEFAULT_PORT:
+        print(f"(Port {DEFAULT_PORT} was busy — using {port} instead.)")
     print("Press Ctrl+C to stop.")
 
     if open_browser:

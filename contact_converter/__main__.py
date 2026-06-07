@@ -23,9 +23,15 @@ def main() -> None:
         return
 
     # Default: local web app in your browser (most reliable on macOS)
-    from contact_converter.web import run_web
+    try:
+        from contact_converter.web import run_web
 
-    run_web()
+        run_web()
+    except Exception as exc:
+        from contact_converter.startup import handle_startup_exception
+
+        handle_startup_exception(exc)
+        raise SystemExit(1) from exc
 
 
 if __name__ == "__main__":

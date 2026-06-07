@@ -113,6 +113,14 @@ Outputs:
 
 **Note:** ~50–80 MB (includes embedded Python). **macOS only** for this build.
 
+### Troubleshooting the `.app`
+
+| Problem | Fix |
+|---------|-----|
+| **Nothing happens** when you double-click | Quit any running copy first (`python3 run.py` or an older app). Rebuild with `./scripts/build_mac_app.sh`. The app now tries the next free port if 8765 is busy. |
+| **“Unidentified developer”** warning | **Right-click → Open → Open** the first time only. |
+| Still failing | Open `~/Library/Application Support/Contact Converter/startup.log` for the error message. |
+
 ---
 
 ## What it converts

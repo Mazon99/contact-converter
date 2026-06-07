@@ -1,0 +1,17 @@
+[project]
+name = "contact-converter"
+version = "0.5.0"
+description = "Convert Windows .contact files to vCard (.vcf) for Apple and Google Contacts"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+contact-converter = "contact_converter.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["contact_converter*"]

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<c:contact xmlns:c="http://schemas.microsoft.com/Contact" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" c:Version="1">
+  <c:NameCollection>
+    <c:Name>
+      <c:FormattedName>김민수</c:FormattedName>
+      <c:FamilyName>김</c:FamilyName>
+      <c:GivenName>민수</c:GivenName>
+    </c:Name>
+  </c:NameCollection>
+  <c:EmailAddressCollection>
+    <c:EmailAddress>
+      <c:Address>minsu@example.com</c:Address>
+    </c:EmailAddress>
+  </c:EmailAddressCollection>
+  <c:PhoneNumberCollection>
+    <c:PhoneNumber>
+      <c:Number>010-1234-5678</c:Number>
+    </c:PhoneNumber>
+  </c:PhoneNumberCollection>
+  <c:PhysicalAddressCollection>
+    <c:PhysicalAddress>
+      <c:Street>서울특별시 종로구</c:Street>
+      <c:Locality>서울</c:Locality>
+      <c:Country>대한민국</c:Country>
+    </c:PhysicalAddress>
+  </c:PhysicalAddressCollection>
+</c:contact>
